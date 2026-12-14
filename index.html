@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Battaglia Navale Multilingua</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="/condivisi/chat-drawer.css">
+</head>
+<body>
+  <div class="layout-gioco">
+    <div class="area-principale">
+      <div class="barra-top-gioco">
+        <div>
+          <strong style="font-size:1.15em;" data-ui>&#9875; Battaglia Navale</strong>
+          <div id="battaglia-stato-info" style="font-size:0.9em; color:#38bdf8;">Premi "Sfida Bot" o "Sfida Giocatore" per iniziare!</div>
+        </div>
+        <div id="battaglia-punteggio" style="background:#0369a1; padding:6px 12px; border-radius:6px; font-weight:bold;">
+          Navi affondate: 0 / 5
+        </div>
+      </div>
+
+      <div class="arena-mari">
+        <div class="box-griglia">
+          <strong data-ui>La Tua Flotta</strong>
+          <div id="griglia-mia" class="griglia-navale"></div>
+        </div>
+        <div class="box-griglia">
+          <strong data-ui>Radar Nemico (Clicca per sparare)</strong>
+          <div id="griglia-nemico" class="griglia-navale"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-destra">
+      <div class="fascia-1-profilo">
+        <div style="display:flex; gap:4px; flex-wrap:wrap; margin-bottom:6px;">
+          <button type="button" id="btn-battaglia-bot" style="background:#16a34a; flex:1;" data-ui>Sfida Bot</button>
+          <button type="button" id="btn-battaglia-pvp" style="background:#d97706; flex:1;" data-ui>Sfida 1vs1</button>
+          <button type="button" id="btn-profilo" data-ui>Profilo</button>
+          <button type="button" id="btn-tutorial" style="background:#0284c7;" onclick="apriTutorialBattaglia()" data-ui>Tutorial</button>
+          <a href="/" style="background:#475569; color:#fff; padding:6px 8px; border-radius:5px; text-decoration:none;" data-ui>Hub</a>
+        </div>
+        <div style="display:flex; gap:4px;">
+          <select id="stanza" style="flex:1;"></select>
+          <select id="miaLingua" style="flex:1;"></select>
+        </div>
+      </div>
+
+
+      <div class="fascia-2-stato">
+        <strong data-ui>Giocatori nella Stanza:</strong>
+        <div id="utenti-online" style="margin-top:6px;"></div>
+      </div>
+
+      <div class="fascia-3-donazioni-amici">
+        <div class="barra-donazioni">
+          <a href="https://medicisenzafrontiere.it" target="_blank" rel="noopener" class="btn-dona sanita" data-ui>Sanita</a>
+          <a href="https://wikimedia.org" target="_blank" rel="noopener" class="btn-dona conoscenza" data-ui>Conoscenza</a>
+          <a href="https://emergency.it" target="_blank" rel="noopener" class="btn-dona pace" data-ui>Pace</a>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+          <b data-ui>I tuoi Amici:</b>
+          <button type="button" id="btn-aggiungi-amico-manuale" style="padding:2px 6px; font-size:0.8em;">+ Amico</button>
+        </div>
+        <div id="box-lista-amici"></div>
+      </div>
+    </div>
+  </div>
+
+  <button type="button" id="btn-apri-chat-gioco" class="btn-apri-chat-gioco">
+    <span>&#128172;</span>
+    <span data-ui>Chat</span>
+    <span id="badge-nuovi-msg" class="badge-nuovi-msg">0</span>
+  </button>
+
+  <div id="pannello-chat-flottante" class="pannello-chat-flottante">
+    <div class="header-chat-flottante">
+      <strong data-ui>&#127760; Chat Multilingua</strong>
+      <button type="button" id="btn-chiudi-chat-gioco" style="background:#dc2626; padding:2px 8px;">X</button>
+    </div>
+    <div id="chatBox"></div>
+    <div id="barraEmoji" style="margin-bottom:4px;"></div>
+    <div style="display:flex; gap:4px;">
+      <input type="text" id="msgInput" maxlength="250" placeholder="Scrivi all'avversario...">
+      <button type="button" id="btnInvia" data-ui>Invia</button>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/ml-chat-it/lingue.js"></script>
+  <script src="/ml-chat-it/traduttore.js"></script>
+  <script src="/ml-chat-it/ui-traduttore.js"></script>
+  <script src="/ml-chat-it/emoji.js"></script>
+  <script src="/ml-chat-it/chat_identita.js"></script>
+  <script src="/ml-chat-it/chat_amici.js"></script>
+  <script src="/ml-chat-it/chat_avvio.js"></script>
+  <script src="/ml-chat-it/chat_modale.js"></script>
+  <script src="/ml-chat-it/chat_core.js"></script>
+  <script src="/ml-chat-it/chat_messaggi.js"></script>
+  <script src="/ml-chat-it/chat_ui.js"></script>
+  <script src="/condivisi/chat-drawer.js"></script>
+  <script src="battaglia_client.js"></script>
+  
+  <script src="tutorial_battaglia.js"></script>
+  
+</body>
+</html>

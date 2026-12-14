@@ -1,0 +1,172 @@
+/* style.css - Layout Battaglia Navale 80% Gioco / 20% Sidebar */
+* { box-sizing: border-box; }
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #0f172a;
+  color: #f8fafc;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.layout-gioco {
+  display: flex;
+  width: 100%;
+  height: 100dvh;
+}
+
+.area-principale {
+  width: 80%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  background: linear-gradient(180deg, #0c4a6e 0%, #0f172a 100%);
+  overflow-y: auto;
+}
+
+.barra-top-gioco {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: rgba(15, 23, 42, 0.85);
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.arena-mari {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.box-griglia {
+  background: rgba(15, 23, 42, 0.75);
+  padding: 10px;
+  border-radius: 10px;
+  border: 2px solid #0284c7;
+  text-align: center;
+}
+
+.griglia-navale {
+  display: grid;
+  grid-template-columns: repeat(10, 30px);
+  grid-template-rows: repeat(10, 30px);
+  gap: 2px;
+  margin-top: 6px;
+}
+
+.cella-mare {
+  width: 30px;
+  height: 30px;
+  background: #0369a1;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: bold;
+  user-select: none;
+}
+
+.cella-mare.radar { cursor: pointer; }
+.cella-mare.radar:hover { background: #0284c7; }
+.cella-mare.nave { background: #64748b; border: 1px solid #cbd5e1; }
+.cella-mare.acqua { background: #1e293b; color: #38bdf8; }
+.cella-mare.colpito { background: #ea580c; color: #ffffff; }
+.cella-mare.affondato { background: #dc2626; color: #ffffff; }
+
+.sidebar-destra {
+  width: 20%;
+  min-width: 265px;
+  height: 100%;
+  background: #1e293b;
+  border-left: 2px solid #334155;
+  display: flex;
+  flex-direction: column;
+}
+
+.fascia-1-profilo {
+  padding: 8px;
+  background: #0f172a;
+  border-bottom: 1px solid #334155;
+  font-size: 0.82em;
+}
+
+.fascia-2-stato {
+  flex: 1;
+  padding: 8px;
+  background: #f8fafc;
+  color: #0f172a;
+  overflow-y: auto;
+  font-size: 0.85em;
+}
+
+.fascia-3-donazioni-amici {
+  padding: 8px;
+  background: #172033;
+  font-size: 0.8em;
+}
+
+.barra-donazioni {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 7px;
+}
+
+.btn-dona {
+  flex: 1;
+  text-align: center;
+  padding: 5px 3px;
+  border-radius: 5px;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 11px;
+}
+
+.btn-dona.sanita { background: #16a34a; }
+.btn-dona.conoscenza { background: #dc2626; }
+.btn-dona.pace { background: #2563eb; }
+
+#chatBox {
+  flex: 1;
+  overflow-y: auto;
+  background: #f8fafc;
+  color: #111;
+  border-radius: 6px;
+  padding: 6px;
+  font-size: 0.85em;
+  margin: 4px 0;
+}
+
+input:not([type="radio"]), select {
+  width: 100%;
+  padding: 5px;
+  font-size: 13px;
+  border-radius: 5px;
+  border: 1px solid #64748b;
+}
+
+button {
+  padding: 6px 9px;
+  font-size: 12px;
+  background: #0284c7;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+/* Fix leggibilita testi chiari su sfondo scuro in Battaglia Navale */
+.barra-top-gioco strong,
+.box-griglia strong,
+.fascia-3-donazioni-amici,
+.fascia-3-donazioni-amici b {
+  color: #f8fafc;
+}
