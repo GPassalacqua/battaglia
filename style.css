@@ -170,3 +170,4 @@ button {
 .fascia-3-donazioni-amici b {
   color: #f8fafc;
 }
+body > .btn-apri-chat-gioco { display: none !important; }

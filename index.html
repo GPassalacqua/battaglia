@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="it">
+<!-- Percorso: G:\MieiGiochi\battaglia\index.html -->
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Battaglia Navale Multilingua</title>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="/condivisi/chat-drawer.css">
 </head>
 <body>
   <div class="layout-gioco">
@@ -13,7 +13,7 @@
       <div class="barra-top-gioco">
         <div>
           <strong style="font-size:1.15em;" data-ui>&#9875; Battaglia Navale</strong>
-          <div id="battaglia-stato-info" style="font-size:0.9em; color:#38bdf8;">Premi "Sfida Bot" o "Sfida Giocatore" per iniziare!</div>
+          <div id="battaglia-stato-info" style="font-size:0.9em; color:#38bdf8;">Premi "Sfida Bot" o "Sfida 1vs1" per iniziare!</div>
         </div>
         <div id="battaglia-punteggio" style="background:#0369a1; padding:6px 12px; border-radius:6px; font-weight:bold;">
           Navi affondate: 0 / 5
@@ -30,6 +30,24 @@
           <div id="griglia-nemico" class="griglia-navale"></div>
         </div>
       </div>
+
+      <div id="barra-inferiore-mappa" style="margin-top:auto; background:#0f172a; border:1px solid #334155; border-radius:8px; padding:6px 10px; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+        <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+          <button type="button" id="btn-torna-hub" style="background:#0f766e; color:#fff; padding:6px 10px; border-radius:6px; font-weight:bold;" data-ui>Sala Giochi</button>
+          <button type="button" id="btn-nuova-stanza-gioco" style="background:#475569; font-weight:bold;" data-ui>+ Stanza</button>
+          <button type="button" id="btn-apri-amici-gioco" style="background:#0284c7; font-weight:bold;" data-ui>Amici</button>
+          <button type="button" id="btn-aggiungi-amico-manuale" style="background:#16a34a; font-weight:bold;" data-ui>+ Amico</button>
+          <button type="button" id="btn-apri-chat-gioco" style="background:#7c3aed; font-weight:bold; display:inline-flex; align-items:center; gap:5px;">
+            <span data-ui>Chat</span>
+            <span id="badge-nuovi-msg" class="badge-nuovi-msg">0</span>
+          </button>
+        </div>
+        <div class="barra-donazioni" style="margin-bottom:0; display:flex; gap:6px;">
+          <a href="https://medicisenzafrontiere.it" target="_blank" rel="noopener" class="btn-dona sanita" style="padding:6px 10px;" data-ui>Sanita</a>
+          <a href="https://wikimedia.org" target="_blank" rel="noopener" class="btn-dona conoscenza" style="padding:6px 10px;" data-ui>Conoscenza</a>
+          <a href="https://emergency.it" target="_blank" rel="noopener" class="btn-dona pace" style="padding:6px 10px;" data-ui>Pace</a>
+        </div>
+      </div>
     </div>
 
     <div class="sidebar-destra">
@@ -39,40 +57,30 @@
           <button type="button" id="btn-battaglia-pvp" style="background:#d97706; flex:1;" data-ui>Sfida 1vs1</button>
           <button type="button" id="btn-profilo" data-ui>Profilo</button>
           <button type="button" id="btn-tutorial" style="background:#0284c7;" onclick="apriTutorialBattaglia()" data-ui>Tutorial</button>
-          <a href="/" style="background:#475569; color:#fff; padding:6px 8px; border-radius:5px; text-decoration:none;" data-ui>Hub</a>
         </div>
         <div style="display:flex; gap:4px;">
-          <select id="stanza" style="flex:1;"></select>
+          <select id="stanza" style="display:none;"></select>
           <select id="miaLingua" style="flex:1;"></select>
         </div>
       </div>
 
-
-      <div class="fascia-2-stato">
+      <div class="fascia-2-stato" style="flex:1; border-bottom:none;">
         <strong data-ui>Giocatori nella Stanza:</strong>
         <div id="utenti-online" style="margin-top:6px;"></div>
-      </div>
-
-      <div class="fascia-3-donazioni-amici">
-        <div class="barra-donazioni">
-          <a href="https://medicisenzafrontiere.it" target="_blank" rel="noopener" class="btn-dona sanita" data-ui>Sanita</a>
-          <a href="https://wikimedia.org" target="_blank" rel="noopener" class="btn-dona conoscenza" data-ui>Conoscenza</a>
-          <a href="https://emergency.it" target="_blank" rel="noopener" class="btn-dona pace" data-ui>Pace</a>
-        </div>
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-          <b data-ui>I tuoi Amici:</b>
-          <button type="button" id="btn-aggiungi-amico-manuale" style="padding:2px 6px; font-size:0.8em;">+ Amico</button>
-        </div>
-        <div id="box-lista-amici"></div>
       </div>
     </div>
   </div>
 
-  <button type="button" id="btn-apri-chat-gioco" class="btn-apri-chat-gioco">
-    <span>&#128172;</span>
-    <span data-ui>Chat</span>
-    <span id="badge-nuovi-msg" class="badge-nuovi-msg">0</span>
-  </button>
+  <div id="pannello-amici-flottante" style="display:none; position:fixed; bottom:56px; left:10px; width:320px; max-width:92vw; max-height:360px; background:#f8fafc; color:#0f172a; border:2px solid #0284c7; border-radius:10px; box-shadow:0 8px 24px rgba(0,0,0,0.45); z-index:9998; flex-direction:column; padding:10px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #cbd5e1; padding-bottom:6px; margin-bottom:8px;">
+      <strong data-ui>I tuoi Amici</strong>
+      <div style="display:flex; gap:6px;">
+        <button type="button" id="btn-aggiungi-amico-pannello" style="background:#16a34a; padding:3px 8px;" data-ui>+ Aggiungi</button>
+        <button type="button" id="btn-chiudi-amici-gioco" style="background:#dc2626; padding:3px 8px;">X</button>
+      </div>
+    </div>
+    <div id="box-lista-amici" style="flex:1; overflow-y:auto; display:flex; flex-wrap:wrap; align-content:flex-start; gap:4px; min-height:140px;"></div>
+  </div>
 
   <div id="pannello-chat-flottante" class="pannello-chat-flottante">
     <div class="header-chat-flottante">
@@ -88,21 +96,33 @@
   </div>
 
   <script src="/socket.io/socket.io.js"></script>
-  <script src="/ml-chat-it/lingue.js"></script>
-  <script src="/ml-chat-it/traduttore.js"></script>
-  <script src="/ml-chat-it/ui-traduttore.js"></script>
-  <script src="/ml-chat-it/emoji.js"></script>
-  <script src="/ml-chat-it/chat_identita.js"></script>
-  <script src="/ml-chat-it/chat_amici.js"></script>
-  <script src="/ml-chat-it/chat_avvio.js"></script>
-  <script src="/ml-chat-it/chat_modale.js"></script>
-  <script src="/ml-chat-it/chat_core.js"></script>
-  <script src="/ml-chat-it/chat_messaggi.js"></script>
-  <script src="/ml-chat-it/chat_ui.js"></script>
-  <script src="/condivisi/chat-drawer.js"></script>
+  <script>
+    (function () {
+      const BASE_LIB = "https://" + "gpass.altervista" + ".org/lib_chat/";
+      const linkCss = document.createElement("link");
+      linkCss.rel = "stylesheet";
+      linkCss.href = BASE_LIB + "chat-drawer.css";
+      document.head.appendChild(linkCss);
+
+      const elencoJs = new Array(
+        "lingue.js", "traduttore.js", "ui-traduttore.js", "emoji.js", "avatar.js",
+        "chat_identita.js", "chat_amici.js", "chat_avvio.js", "chat_modale.js",
+        "chat_core.js", "chat_messaggi.js", "gioco-traduttore.js", "chat_ui.js",
+        "chat-drawer.js"
+      );
+
+      function caricaProssimo(idx) {
+        if (idx >= elencoJs.length) return;
+        const s = document.createElement("script");
+        s.src = BASE_LIB + elencoJs.at(idx);
+        s.onload = () => caricaProssimo(idx + 1);
+        document.body.appendChild(s);
+      }
+      caricaProssimo(0);
+    })();
+  </script>
   <script src="battaglia_client.js"></script>
-  
   <script src="tutorial_battaglia.js"></script>
-  
 </body>
 </html>
+
