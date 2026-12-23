@@ -4,7 +4,7 @@
   let precColpiMiei = null;
   let eventiAgganciati = false;
 
-    function getSocketAttivo() {
+  function getSocketAttivo() {
     if (window.socket) return window.socket;
     if (typeof socket !== "undefined" && socket) {
       window.socket = socket;
